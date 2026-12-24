@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog Produk - dapurmbasuhar</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container">
+      <a href="index.html" class="brand">🏺 Dapur mba suhar</a>
+      <div class="nav-actions">
+        <a href="lacak.html" class="nav-link">Lacak Order</a>
+        <a href="admin.html" class="nav-link">Admin</a>
+        <a href="keranjang.html" class="cart-btn">
+          🛒 Keranjang
+          <span class="cart-badge">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Banner -->
+    <section class="hero">
+      <h1>DAPURMBASUHAR</h1>
+      <p>Pesan langsung dari smartphone. Pembayaran praktis pakai QRIS & konfirmasi cepat via WhatsApp.</p>
+    </section>
+
+    <!-- Pencarian & Filter -->
+    <section class="toolbar">
+      <input 
+        type="text" 
+        id="search-input" 
+        class="search-input" 
+        placeholder="ketik nama produk untuk mencari..."
+      >
+      <div class="category-list" id="category-list">
+        <button class="cat-btn active" data-cat="Semua">Semua</button>
+        <!-- Tombol kategori tambahan akan dimuat otomatis dari database -->
+      </div>
+    </section>
+
+    <!-- Grid Produk -->
+    <section class="product-grid" id="product-grid">
+      <!-- Skeleton loading awal -->
+      <div class="product-card" style="padding:12px;">
+        <div class="skeleton" style="aspect-ratio:1/1; margin-bottom:12px;"></div>
+        <div class="skeleton" style="height:14px; width:40%; margin-bottom:8px;"></div>
+        <div class="skeleton" style="height:18px; width:85%; margin-bottom:8px;"></div>
+        <div class="skeleton" style="height:34px; width:100%;"></div>
+      </div>
+      <div class="product-card" style="padding:12px;">
+        <div class="skeleton" style="aspect-ratio:1/1; margin-bottom:12px;"></div>
+        <div class="skeleton" style="height:14px; width:40%; margin-bottom:8px;"></div>
+        <div class="skeleton" style="height:18px; width:85%; margin-bottom:8px;"></div>
+        <div class="skeleton" style="height:34px; width:100%;"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Supabase JS SDK via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/katalog.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - dapurmbasuhar</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container">
+      <a href="index.html" class="brand">🏺 dapurmbasuhar</a>
+      <div class="nav-actions">
+        <a href="keranjang.html" class="nav-link">← Keranjang</a>
+        <a href="lacak.html" class="nav-link">Lacak Order</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title">Checkout Pesanan</h1>
+
+    <div class="layout-grid">
+      <!-- Form Data Pembeli -->
+      <section class="card" id="checkout-form-card">
+        <h2 style="font-size:1.1rem; margin-bottom:14px;">Data Pengiriman</h2>
+        <form id="checkout-form">
+          <div class="form-group">
+            <label class="form-label" for="customer-name">Nama Lengkap</label>
+            <input type="text" id="customer-name" class="form-control" required placeholder="Contoh: Budi Santoso">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="customer-wa">Nomor WhatsApp Aktif</label>
+            <input type="tel" id="customer-wa" class="form-control" required placeholder="Contoh: 081234567890">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="shipping-address">Alamat Lengkap Pengiriman</label>
+            <textarea id="shipping-address" class="form-control" rows="3" required placeholder="Jalan, RT/RW, Kelurahan, Kecamatan, Kota, Kode Pos"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="order-notes">Catatan (Opsional)</label>
+            <input type="text" id="order-notes" class="form-control" placeholder="Contoh: Packing kayu / warna natural">
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="btn-submit-order">
+            Buat Pesanan & Tampilkan QRIS
+          </button>
+        </form>
+
+        <!-- Panel QRIS & Konfirmasi WA (muncul setelah order tersimpan) -->
+        <div id="payment-panel" style="display:none;">
+          <div class="qris-box">
+            <span class="order-code-badge" id="display-order-code">          <div class="qris-box">
+            <span class="order-code-badge" id="display-order-code">INV-...</span>
+            <div style="margin-bottom:8px;">
+              <button type="button" class="btn btn-outline" style="width:auto; padding:6px 14px; font-size:0.82rem;" onclick="copyOrderCode()">
+                Salin Kode Invoice
+              </button>
+            </div>
+            <h3 style="font-size:1.1rem; margin-bottom:4px;">Scan QRIS untuk Pembayaran</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted);">
+              Nominal: <strong id="display-total-text">Rp 0</strong>
+            </p>
+            <img id="qris-image" src="assets/qris.jpg" alt="QRIS Pembayaran" class="qris-img">
+            <button type="button" class="btn btn-outline" style="width:auto; padding:8px 16px;" onclick="copyNominal()">
+              Salin Nominal Transfer
+            </button>
+            </div>
+            INV-...</span>
+            <h3 style="font-size:1.1rem; margin-bottom:4px;">Scan QRIS untuk Pembayaran</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted);">
+              Nominal: <strong id="display-total-text">Rp 0</strong>
+            </p>
+            <img id="qris-image" src="assets/qris.jpg" alt="QRIS Pembayaran" class="qris-img">
+            <button type="button" class="btn btn-outline" style="width:auto; padding:8px 16px;" onclick="copyNominal()">
+              Salin Nominal Transfer
+            </button>
+          </div>
+
+          <a id="wa-confirm-link" href="#" target="_blank" rel="noopener" class="btn btn-wa">
+            Konfirmasi Pembayaran via WhatsApp
+          </a>
+          <a href="index.html" class="btn btn-outline" style="display:block; text-align:center; text-decoration:none; margin-top:10px;">
+            Kembali ke Katalog
+          </a>
+        </div>
+      </section>
+
+      <!-- Ringkasan Item -->
+      <aside class="card">
+        <h2 style="font-size:1.1rem; margin-bottom:14px;">Daftar Barang</h2>
+        <div id="checkout-items"></div>
+        <div class="summary-total">
+          <span>Total Bayar</span>
+          <span id="checkout-total">Rp 0</span>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>

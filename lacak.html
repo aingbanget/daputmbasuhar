@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lacak Pesanan - DapurMbaSuhar</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container">
+      <a href="index.html" class="brand">🏺 DapurMbasuhar</a>
+      <div class="nav-actions">
+        <a href="index.html" class="nav-link">Katalog</a>
+        <a href="keranjang.html" class="cart-btn">
+          🛒 Keranjang
+          <span class="cart-badge">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title">Lacak Pesanan</h1>
+
+    <section class="card" style="max-width:560px; margin:0 auto;">
+      <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:16px;">
+        Masukkan <strong>Kode Invoice</strong> dan <strong>Nomor WhatsApp</strong> yang dipakai saat checkout.
+      </p>
+
+      <form id="track-form">
+        <div class="form-group">
+          <label class="form-label" for="track-code">Kode Invoice</label>
+          <input
+            type="text"
+            id="track-code"
+            class="form-control"
+            required
+            placeholder="Contoh: INV-20261222-1234"
+          >
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="track-wa">Nomor WhatsApp</label>
+          <input
+            type="tel"
+            id="track-wa"
+            class="form-control"
+            required
+            placeholder="Contoh: 081234567890"
+          >
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="btn-track">
+          Cek Status Pesanan
+        </button>
+      </form>
+
+      <div id="track-result" class="track-result" style="display:none;"></div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/lacak.js"></script>
+</body>
+</html>

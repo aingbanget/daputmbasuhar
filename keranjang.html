@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keranjang Belanja - dapurmbasuhar</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container">
+      <a href="index.html" class="brand">🏺 daprmbasuhar</a>
+      <div class="nav-actions">
+        <a href="index.html" class="nav-link">Katalog</a>
+        <a href="lacak.html" class="nav-link">Lacak Order</a>
+        <a href="keranjang.html" class="cart-btn">
+          🛒 Keranjang
+          <span class="cart-badge">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title">Keranjang Belanja</h1>
+
+    <div class="layout-grid" id="cart-layout">
+      <section class="card" id="cart-items-container"></section>
+
+      <aside class="card" id="cart-summary">
+        <h2 style="font-size:1.1rem; margin-bottom:14px;">Ringkasan Pesanan</h2>
+        <div class="summary-row">
+          <span>Total Item</span>
+          <span id="summary-qty">0</span>
+        </div>
+        <div class="summary-total">
+          <span>Subtotal</span>
+          <span id="summary-subtotal">Rp 0</span>
+        </div>
+        <a href="checkout.html" class="btn btn-primary" style="display:block; text-align:center; text-decoration:none;" id="btn-to-checkout">
+          Lanjut ke Checkout
+        </a>
+        <button class="btn btn-outline" style="margin-top:10px;" onclick="clearCart()">
+          Kosongkan Keranjang
+        </button>
+      </aside>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/keranjang.js"></script>
+</body>
+</html>
