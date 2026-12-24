@@ -1,7 +1,7 @@
 // Ganti dengan URL dan ANON KEY dari project Supabase kamu
 // (Project Settings -> API)
-const SUPABASE_URL = 'https://YOUR_PROJECT_ID.supabase.co';
-const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+const SUPABASE_URL = 'https://xstjcovwviguwobibzvq.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_EpU_adnwF72YSNzI9jH4Dw_VPWecT5Q';
 
 // Inisialisasi client Supabase (menggunakan CDN di HTML)
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
