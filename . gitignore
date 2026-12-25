@@ -1,0 +1,19 @@
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+# IDE / workspace
+.vscode/
+.idea/
+# Local env / secrets
+.env
+.env.*
+!.env.example
+# Build & logs
+*.log
+npm-debug.log*
+dist/
+build/
